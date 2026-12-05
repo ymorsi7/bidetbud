@@ -64,6 +64,7 @@ const MANUAL_SPOTS = [
   { name: 'Al Manakeesh (Bridgeview)', queries: ['al manakeesh', 'manakeesh bridgeview', 'al manakeesh bridgeview'], status: ['verified'] },
   { name: "M'daKhan", queries: ['mdakhan', 'mda khan', "m'dakhan bridgeview"], status: ['none'] },
   { name: 'Zmzm Sweets', queries: ['zmzm sweets', 'zamzam sweets', 'zamzam sweets bridgeview', 'zmzm chicago ridge'], status: ['verified'] },
+  { name: 'Islamic Center of the East Valley (ICEV)', queries: ['icev', 'islamic center of the east valley', 'islamic center east valley', 'chandler masjid'], status: ['none'] },
   { name: 'Fritzsche Haustechnik GmbH', queries: ['fritzsche haustechnik'], status: ['verified'] },
   { name: 'Yosaku', queries: ['yosaku portland'], status: ['warmed', 'internet', 'verified'] },
   { name: 'Ayat Bushwick', queries: ['ayat bushwick'], status: ['internet', 'verified'] },

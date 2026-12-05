@@ -69,6 +69,12 @@ const MANUAL = {
     latitude: '35.2061989',
     longitude: '-111.6191718',
   },
+  'Islamic Center of the East Valley (ICEV)': {
+    address: '425 N Alma School Rd, Chandler, AZ 85224',
+    city: 'Chandler, AZ',
+    latitude: '33.3109731',
+    longitude: '-111.8576224',
+  },
   'Cloud Naan': {
     address: '888 S Greenville Ave, Ste 224, Richardson, TX 75081',
     city: 'Richardson, TX',

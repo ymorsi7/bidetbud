@@ -4,6 +4,12 @@ BidetBud started as **BidetBeacon** on [ymorsi7.github.io](https://github.com/ym
 
 Format: newest first. Skips routine “added N pins” commits unless it was a big batch. **Every user-facing or seed-policy change must land here in the same PR/commit** (see `AGENTS.md`).
 
+## 2026-12-04
+
+**Data**
+
+- Added **Islamic Center of the East Valley (ICEV)** (425 N Alma School Rd, Chandler, AZ) as `none` - confirmed no bidet; hidden from default map, findable by name search and in no-bidet mode.
+
 ## 2026-11-28
 
 **Mobile**
