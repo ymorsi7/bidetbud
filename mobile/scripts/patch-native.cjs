@@ -12,9 +12,13 @@ const path = require('path');
 const MOBILE = path.resolve(__dirname, '..');
 const APP_ID = 'com.bidetbud.app';
 const APP_NAME = 'BidetBud';
-const APP_VERSION = '1.0.6';
-const IOS_BUILD = '39';
-const ANDROID_VERSION_CODE = '39';
+const APP_VERSION = '1.0.7';
+const DEFAULT_BUILD = 42;
+const CI_BUILD = /^\d+$/.test(process.env.CI_BUILD_NUMBER || '')
+  ? Math.max(DEFAULT_BUILD, parseInt(process.env.CI_BUILD_NUMBER, 10))
+  : DEFAULT_BUILD;
+const IOS_BUILD = String(CI_BUILD);
+const ANDROID_VERSION_CODE = String(DEFAULT_BUILD);
 const APPLE_TEAM = '9U4YC847Z3';
 const LOCATION_COPY =
   'BidetBud uses your location only to find bidet spots near you.';

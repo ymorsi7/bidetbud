@@ -321,12 +321,29 @@
     if(opts?.offset !== false) offsetMapForDetailSheet();
   }
 
+  function scrollCardIntoList(card, smooth){
+    const list = document.getElementById('locationList');
+    if(!list || !card) return;
+    const lr = list.getBoundingClientRect();
+    const cr = card.getBoundingClientRect();
+    if(cr.top >= lr.top && cr.bottom <= lr.bottom) return;
+    let top = list.scrollTop;
+    if(cr.top < lr.top) top += cr.top - lr.top - 8;
+    else if(cr.bottom > lr.bottom) top += cr.bottom - lr.bottom + 8;
+    top = Math.max(0, top);
+    if(typeof list.scrollTo === 'function'){
+      list.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
+    } else {
+      list.scrollTop = top;
+    }
+  }
+
   function scrollToListCard(id){
     document.querySelectorAll('.card').forEach(c => c.classList.remove('active', 'keyboard-focus'));
     const card = document.querySelector('.card[data-id="' + id + '"]');
     if(card){
       card.classList.add('active');
-      card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      scrollCardIntoList(card, true);
     }
   }
 
@@ -2894,6 +2911,10 @@
     document.getElementById('noBidetToggle')?.addEventListener('click',()=>{
       setNoBidetMode(!noBidetMode);
     });
+    document.addEventListener('pointerdown', e=>{
+      const mf = document.getElementById('moreFilters');
+      if(mf && mf.open && !mf.contains(e.target)) mf.open = false;
+    }, true);
     document.getElementById('limitedAccessToggle')?.addEventListener('click',()=>{
       setShowLimitedAccess(!showLimitedAccess);
     });
@@ -3068,6 +3089,8 @@
       }
       if(e.key==='Escape'){
         hideSearchAc();
+        const mf = document.getElementById('moreFilters');
+        if(mf && mf.open) mf.open = false;
         // The three-dots menu is currently commented out of the markup.
         const menuDrop = document.getElementById('menuDrop');
         if(menuDrop) menuDrop.hidden = true;
@@ -3090,8 +3113,8 @@
         e.preventDefault();
         listFocusIndex = Math.min(cards.length - 1, listFocusIndex + 1);
         cards.forEach((c,i)=> c.classList.toggle('keyboard-focus', i === listFocusIndex));
-        cards[listFocusIndex]?.focus();
-        cards[listFocusIndex]?.scrollIntoView({ block: 'nearest' });
+        cards[listFocusIndex]?.focus({ preventScroll: true });
+        scrollCardIntoList(cards[listFocusIndex], false);
       }
       if(e.key === 'ArrowUp' && !isTypingTarget(document.activeElement)){
         const cards = [...document.querySelectorAll('#locationList .card')];
@@ -3099,8 +3122,8 @@
         e.preventDefault();
         listFocusIndex = Math.max(0, listFocusIndex - 1);
         cards.forEach((c,i)=> c.classList.toggle('keyboard-focus', i === listFocusIndex));
-        cards[listFocusIndex]?.focus();
-        cards[listFocusIndex]?.scrollIntoView({ block: 'nearest' });
+        cards[listFocusIndex]?.focus({ preventScroll: true });
+        scrollCardIntoList(cards[listFocusIndex], false);
       }
     });
 

@@ -6,6 +6,14 @@ Format: newest first. Skips routine “added N pins” commits unless it was a b
 
 ## 2026-12-04
 
+**Mobile**
+
+- Bumped iOS/mobile to **1.0.7 (42)** so App Store Connect accepts new Xcode Cloud builds now that **1.0.6** is live (released 2026-11-28, closing the 1.0.6 train and causing `Preparing build for App Store Connect failed` on `0c1c429`). `patch-native.cjs` now also honors Xcode Cloud's `CI_BUILD_NUMBER` (floored at 42) so successive builds on an open train stay monotonically increasing.
+
+**Map / UI**
+
+- Fixed desktop **More filters** overflow and page scroll jump when toggling **No-bidet too**: the 65+ country chips inside `.more-panel` pushed the sidebar past the footer and let `scrollIntoView()` scroll the outer viewport off the topbar. Desktop **More filters** now opens as a bounded, scrollable dropdown popover (closes on outside click or `Escape`), `#noBidetBanner` renders below the filter controls so toggles do not shift under the cursor, `.sidebar` clips overflow, `html`/`body` use `overflow: clip`, and card scrolling stays inside `#locationList`.
+
 **Data**
 
 - Added **Islamic Center of the East Valley (ICEV)** (425 N Alma School Rd, Chandler, AZ) as `none` - confirmed no bidet; hidden from default map, findable by name search and in no-bidet mode.

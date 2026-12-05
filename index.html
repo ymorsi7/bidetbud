@@ -31,21 +31,21 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="css/github-star.css">
-<link rel="stylesheet" href="css/app.css?v=20261124c">
+<link rel="stylesheet" href="css/app.css?v=20261204a">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="preload" href="vendor/leaflet.js" as="script">
 <link rel="preload" href="vendor/leaflet.markercluster.js" as="script">
 <link rel="preload" href="js/core.js?v=20261109a" as="script">
 <link rel="preload" href="js/search-seed.js?v=20261014b" as="script">
 <link rel="preload" href="js/map-api.js?v=20261124a" as="script">
-<link rel="preload" href="js/app.js?v=20261124c" as="script">
+<link rel="preload" href="js/app.js?v=20261204a" as="script">
 <script src="vendor/leaflet.js" defer></script>
 <script src="vendor/leaflet.markercluster.js" defer></script>
 <script src="js/core.js?v=20261109a" defer></script>
 <script src="js/search-seed.js?v=20261014b" defer></script>
 <script src="js/map-api.js?v=20261124a" defer></script>
 <script src="js/carto-key.js" defer></script>
-<script src="js/app.js?v=20261124c" defer></script>
+<script src="js/app.js?v=20261204a" defer></script>
 <script>
 (function () {
   var queue = [];
@@ -138,10 +138,6 @@
           <button type="button" class="chip quick-chip" data-quick="near-masjid">Masajid near me</button>
           <button type="button" class="chip quick-chip" data-quick="near-restaurant">Restaurants near me</button>
         </div>
-        <div class="filter-banner filter-banner--none" id="noBidetBanner" hidden>
-          Including places recorded <em>without</em> a bidet, alongside spots that have one.
-        </div>
-        <div class="filter-banner filter-banner--hint" id="noBidetSearchHint" hidden></div>
         <div class="filter-row">
           <div class="segmented" id="placeFilter" role="group" aria-label="Place type">
             <button type="button" class="active" data-type="all">All</button>
@@ -160,7 +156,7 @@
               <span>Include hotels</span>
             </button>
           </div>
-          <details class="more-filters">
+          <details class="more-filters more-filters--popover" id="moreFilters">
             <summary>More filters</summary>
             <div class="more-panel" id="typeChips">
               <button type="button" class="filter-toggle no-bidet-toggle" id="noBidetToggle" aria-pressed="false" aria-label="Also show spots without a bidet" title="Also show places we've recorded that do NOT have a bidet">
@@ -185,6 +181,10 @@
             </div>
           </details>
         </div>
+        <div class="filter-banner filter-banner--none" id="noBidetBanner" hidden>
+          Including places recorded <em>without</em> a bidet, alongside spots that have one.
+        </div>
+        <div class="filter-banner filter-banner--hint" id="noBidetSearchHint" hidden></div>
         <div class="radius-row" id="radiusRow" hidden>
           <span class="radius-label">Radius:</span>
           <button type="button" class="chip" data-radius="5">5 mi</button>

@@ -52,7 +52,8 @@ async function checkViewport(page, label, mobile) {
     }
 
     // Open More filters so #noBidetToggle is measurable, then confirm it does
-    // not collide with the primary Include hotels toggle row.
+    // not collide with the primary Include hotels toggle row and stays bounded
+    // inside the sidebar without overflowing past the footer or squishing the list.
     await page.locator('.more-filters summary').click();
     await page.waitForTimeout(150);
     const noBidet = await page.locator('#noBidetToggle').boundingBox();
@@ -60,6 +61,46 @@ async function checkViewport(page, label, mobile) {
       issues.push('no-bidet toggle missing inside More filters');
     } else if (guests && overlaps(guests, noBidet)) {
       issues.push('include-hotels overlaps no-bidet inside More filters');
+    }
+
+    await page.locator('#noBidetToggle').click();
+    await page.waitForTimeout(200);
+    const layout = await page.evaluate(() => {
+      const sidebar = document.querySelector('.sidebar')?.getBoundingClientRect();
+      const head = document.querySelector('.sidebar-head')?.getBoundingClientRect();
+      const panel = document.querySelector('.more-panel')?.getBoundingClientRect();
+      const list = document.querySelector('#locationList')?.getBoundingClientRect();
+      const footer = document.querySelector('.site-footer')?.getBoundingClientRect();
+      const topbar = document.querySelector('.topbar')?.getBoundingClientRect();
+      return {
+        sidebar,
+        head,
+        panel,
+        list,
+        footer,
+        topbar,
+        bodyScrollTop: document.body.scrollTop,
+        docScrollTop: document.documentElement.scrollTop,
+      };
+    });
+    if (layout.panel && layout.sidebar && layout.panel.bottom > layout.sidebar.bottom + 1) {
+      issues.push(`more-panel overflows sidebar (${Math.round(layout.panel.bottom)} > ${Math.round(layout.sidebar.bottom)})`);
+    }
+    if (layout.head && layout.footer && layout.head.bottom > layout.footer.top + 1) {
+      issues.push(`sidebar-head overflows into footer (${Math.round(layout.head.bottom)} > ${Math.round(layout.footer.top)})`);
+    }
+    if (!layout.list || layout.list.height < 180) {
+      issues.push(`locationList squished when More filters is open (height=${Math.round(layout.list?.height || 0)})`);
+    }
+    if (layout.bodyScrollTop !== 0 || layout.docScrollTop !== 0 || (layout.topbar && layout.topbar.top < -1)) {
+      issues.push(`outer viewport scrolled unexpectedly (body=${layout.bodyScrollTop}, doc=${layout.docScrollTop})`);
+    }
+
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(100);
+    const stillOpen = await page.locator('#moreFilters').evaluate((el) => Boolean(el.open));
+    if (stillOpen) {
+      issues.push('Escape did not close desktop More filters popover');
     }
   }
 
