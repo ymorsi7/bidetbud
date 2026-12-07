@@ -75,6 +75,12 @@ const MANUAL = {
     latitude: '33.3109731',
     longitude: '-111.8576224',
   },
+  'Masjid Al-Noor': {
+    address: '55 N Matlock, Mesa, AZ 85203',
+    city: 'Mesa, AZ',
+    latitude: '33.4167080',
+    longitude: '-111.8079981',
+  },
   'Cloud Naan': {
     address: '888 S Greenville Ave, Ste 224, Richardson, TX 75081',
     city: 'Richardson, TX',

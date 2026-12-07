@@ -4,6 +4,12 @@ BidetBud started as **BidetBeacon** on [ymorsi7.github.io](https://github.com/ym
 
 Format: newest first. Skips routine “added N pins” commits unless it was a big batch. **Every user-facing or seed-policy change must land here in the same PR/commit** (see `AGENTS.md`).
 
+## 2026-12-07
+
+**Data**
+
+- Added **Masjid Al-Noor** (55 N Matlock, Mesa, AZ) as `verified` - community-submitted bidet confirmation, public access.
+
 ## 2026-12-04
 
 **Mobile**
