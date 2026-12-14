@@ -288,6 +288,12 @@ const MANUAL = {
     latitude: '41.6996450',
     longitude: '-87.7968310',
   },
+  'Haraz Coffee House (Mountain View)': {
+    address: '2580 California St, Suite H, Mountain View, CA 94040',
+    city: 'Mountain View, CA',
+    latitude: '37.4052864',
+    longitude: '-122.1092340',
+  },
 };
 
 function haversine(lat1, lon1, lat2, lon2) {
