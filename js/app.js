@@ -63,7 +63,7 @@
   // Countries where bidets, washlets, or handheld sprayers are the norm, not spot-level exceptions.
   const BIDET_FRIENDLY_COUNTRIES = [
     'Japan', 'South Korea', 'Taiwan',
-    'Italy', 'Greece',
+    'Greece',
     // Middle East & North Africa: shattaf / handheld sprayers are standard
     'Turkey', 'Syria', 'Lebanon', 'Jordan', 'Palestine', 'Iraq', 'Iran', 'Yemen',
     'Saudi Arabia', 'United Arab Emirates', 'Kuwait', 'Qatar', 'Bahrain', 'Oman',

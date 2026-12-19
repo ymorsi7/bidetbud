@@ -1,6 +1,6 @@
 {
-  "ver": "20261214a",
-  "total": 10794,
+  "ver": "20261219a",
+  "total": 10854,
   "countries": [
     {
       "name": "Germany",
@@ -125,6 +125,10 @@
     {
       "name": "New Zealand",
       "n": 63
+    },
+    {
+      "name": "Italy",
+      "n": 60
     },
     {
       "name": "Ukraine",
@@ -279,5 +283,5 @@
       "n": 11
     }
   ],
-  "sealedAt": "2026-12-14T13:04:09.007Z"
+  "sealedAt": "2026-12-19T16:35:47.209Z"
 }

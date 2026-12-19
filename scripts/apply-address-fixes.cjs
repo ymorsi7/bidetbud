@@ -294,6 +294,12 @@ const MANUAL = {
     latitude: '37.4052864',
     longitude: '-122.1092340',
   },
+  'Centro Culturale Islamico (Moschea)': {
+    address: 'Via Mocenigo, 2A, 00192 Roma RM, Italy',
+    city: 'Rome',
+    latitude: '41.9074160',
+    longitude: '12.4519230',
+  },
 };
 
 function haversine(lat1, lon1, lat2, lon2) {

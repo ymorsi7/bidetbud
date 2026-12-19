@@ -6,7 +6,7 @@ const path = require('path');
 
 const FRIENDLY = new Set([
   'japan', 'south korea', 'taiwan',
-  'italy', 'greece',
+  'greece',
   'turkey', 'syria', 'lebanon', 'jordan', 'palestine', 'iraq', 'iran', 'yemen',
   'saudi arabia', 'united arab emirates', 'uae', 'kuwait', 'qatar', 'bahrain', 'oman',
   'egypt', 'libya', 'tunisia', 'algeria', 'morocco', 'sudan',

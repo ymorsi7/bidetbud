@@ -125,3 +125,26 @@ describe('map-api-core bootstrap auth', () => {
     assert.ok(body.token.startsWith('v1.'));
   });
 });
+
+describe('public-map-seed country policy', () => {
+  const { isFriendlyCountry, publicRow } = require('./lib/public-map-seed.cjs');
+
+  it('does not hide Italy pins behind bidet-friendly shading', () => {
+    assert.equal(isFriendlyCountry('Italy'), false);
+    const out = publicRow({
+      name: 'Centro Culturale Islamico (Moschea)',
+      address: 'Via Mocenigo, 2A, 00192 Roma RM, Italy',
+      latitude: '41.9074160',
+      longitude: '12.4519230',
+      city: 'Rome',
+      country: 'Italy',
+      type: 'mosque',
+      bidetStatus: 'none',
+      access: 'public',
+    });
+    assert.ok(out);
+    assert.equal(out.country, 'Italy');
+    assert.equal(out.bidetStatus, 'none');
+  });
+});
+

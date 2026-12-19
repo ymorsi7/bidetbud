@@ -4,6 +4,20 @@ BidetBud started as **BidetBeacon** on [ymorsi7.github.io](https://github.com/ym
 
 Format: newest first. Skips routine “added N pins” commits unless it was a big batch. **Every user-facing or seed-policy change must land here in the same PR/commit** (see `AGENTS.md`).
 
+## 2026-12-19
+
+**Map / UI**
+
+- Removed **Italy** from `BIDET_FRIENDLY_COUNTRIES` (`js/app.js`, `scripts/lib/public-map-seed.cjs`, `scripts/lib/non-friendly-countries.cjs`) and bumped `js/app.js?v=20261219a`: while Italian homes and hotel rooms commonly have bidets, public restrooms generally do not, so Italy is no longer auto-shaded green and individual Italy pins (verified, hotel, and no-bidet) now appear on the map and in search.
+
+**Data**
+
+- Added **Centro Culturale Islamico (Moschea)** (Via Mocenigo, 2A, 00192 Roma RM, Italy) as `none` - in-person check, no bidet; hidden from default map, findable by name search and in no-bidet mode. Un-shading Italy also surfaces the 59 existing Italy TOTO/Geberit hotel pins (limited access, visible when "Include hotels" is enabled).
+
+**Blog**
+
+- Added a Dec 19, 2026 Rome field note in `blog/index.html` about looking for bidets in Italy's public restrooms and at Centro Culturale Islamico (Moschea).
+
 ## 2026-12-14
 
 **Data**
