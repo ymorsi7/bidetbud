@@ -77,6 +77,12 @@ const REGIONS = [
     host: /\.fr\b|tripadvisor\.fr/i,
     cities: ['Paris', 'Lyon', 'Marseille', 'Nice', 'Bordeaux'],
   },
+  {
+    country: 'Italy',
+    codes: 'it',
+    host: /\.it\b|tripadvisor\.it|tripadvisor\.com/i,
+    cities: ['Rome', 'Milan', 'Florence', 'Venice', 'Naples', 'Bologna', 'Turin', 'Verona', 'Palermo', 'Genoa'],
+  },
 ];
 
 function queries(city, country) {

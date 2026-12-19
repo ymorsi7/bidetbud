@@ -21,8 +21,8 @@ const { normalizeCountry, isFriendlyCountry } = require('./lib/non-friendly-coun
 const OUT = path.join(__dirname, '../data/booking-bidet-hotels.json');
 const STATE = path.join(__dirname, '../data/booking-bidet-state.json');
 
-const CHECKIN = '2026-11-20';
-const CHECKOUT = '2026-11-21';
+const CHECKIN = '2027-02-15';
+const CHECKOUT = '2027-02-16';
 const DO_IMPORT = process.argv.includes('--import');
 const RESET = process.argv.includes('--reset');
 const onlyArg = process.argv.find((a) => a.startsWith('--only='));
@@ -238,6 +238,23 @@ const CITIES = [
   ...dests('Colombia', ['Santa Marta', 'Pereira', 'Bucaramanga', 'Manizales', 'Armenia Colombia']),
   ...dests('Chile', ['Valdivia', 'Concepcion', 'La Serena', 'Punta Arenas', 'Iquique']),
   ...dests('Peru', ['Trujillo', 'Puno', 'Iquitos', 'Huacachina', 'Paracas']),
+  ...dests('Italy', [
+    'Rome, Italy', 'Prati, Rome, Italy', 'Vatican, Rome, Italy', 'Trastevere, Rome, Italy',
+    'Centro Storico, Rome, Italy', 'Termini, Rome, Italy', 'Monti, Rome, Italy',
+    'Piazza Navona, Rome, Italy', 'Trevi, Rome, Italy', 'Parioli, Rome, Italy',
+    'Testaccio, Rome, Italy', 'EUR, Rome, Italy',
+    'Milan, Italy', 'Brera, Milan, Italy', 'Navigli, Milan, Italy',
+    'Centro Storico, Milan, Italy', 'Porta Nuova, Milan, Italy', 'Milano Centrale, Milan, Italy',
+    'Florence, Italy', 'Santa Maria Novella, Florence, Italy', 'Oltrarno, Florence, Italy',
+    'Duomo, Florence, Italy',
+    'Venice, Italy', 'San Marco, Venice, Italy', 'Cannaregio, Venice, Italy', 'Mestre, Venice, Italy',
+    'Naples, Italy', 'Chiaia, Naples, Italy', 'Centro Storico, Naples, Italy',
+    'Bologna', 'Turin', 'Palermo', 'Verona', 'Genoa', 'Bari', 'Catania', 'Padua', 'Pisa',
+    'Siena', 'Lucca', 'Parma', 'Modena', 'Bergamo', 'Brescia', 'Como', 'Sorrento', 'Amalfi',
+    'Salerno', 'Rimini', 'Bolzano', 'Trento', 'Trieste', 'Perugia', 'Assisi', 'Lecce',
+    'Cagliari', 'Taormina', 'Matera', 'Ravenna', 'La Spezia', 'Capri', 'Positano',
+    'Syracuse', 'Ferrara', 'Vicenza', 'Treviso', 'Udine', 'Pescara', 'Ancona', 'Sanremo',
+  ]),
 ].filter((c) => c.ss);
 
 const REGION = new Intl.DisplayNames(['en'], { type: 'region' });
@@ -284,22 +301,27 @@ function parsePage(html) {
   let m;
   while ((m = re.exec(html))) {
     const chunk = html.slice(m.index, m.index + 9000);
-    const loc = chunk.match(
-      /"location":\{"__typename":"Location","address":"((?:\\.|[^"\\])*)","city":"((?:\\.|[^"\\])*)","countryCode":"([a-z]{2})","latitude":(-?[0-9.]+),"longitude":(-?[0-9.]+)/
-    );
+    const locObj = chunk.match(/"location":\{([^}]+)\}/);
     const pageName = chunk.match(/"pageName":"([^"]+)"/);
     const display = chunk.match(
       /"displayName":\{"__typename":"TextWithTranslationTag","text":"((?:\\.|[^"\\])*)"/
     );
-    if (!loc || !pageName) continue;
-    const cc = loc[3];
+    if (!locObj || !pageName) continue;
+    const body = locObj[1];
+    const addr = body.match(/"address":"((?:\\.|[^"\\])*)"/);
+    const city = body.match(/"city":"((?:\\.|[^"\\])*)"/);
+    const ccM = body.match(/"countryCode":"([a-z]{2})"/);
+    const latM = body.match(/"latitude":(-?[0-9.]+)/);
+    const lngM = body.match(/"longitude":(-?[0-9.]+)/);
+    if (!ccM || !latM || !lngM) continue;
+    const cc = ccM[1];
     hotels.push({
       name: display ? unquote(display[1]) : unquote(pageName[1]).replace(/-/g, ' '),
-      address: unquote(loc[1]),
-      city: unquote(loc[2]),
+      address: addr ? unquote(addr[1]) : '',
+      city: city ? unquote(city[1]) : '',
       countryCode: cc,
-      latitude: loc[4],
-      longitude: loc[5],
+      latitude: latM[1],
+      longitude: lngM[1],
       pageName: pageName[1],
       sourceUrl: `https://www.booking.com/hotel/${cc}/${pageName[1]}.html`,
     });
@@ -361,7 +383,12 @@ async function main() {
   }
   console.log(`${cities.length} destinations, ${rows.length} hotels already saved`);
 
-  const browser = await chromium.launch({ headless: true });
+  let browser;
+  try {
+    browser = await chromium.launch({ headless: true });
+  } catch {
+    browser = await chromium.launch({ headless: true, channel: 'chrome' });
+  }
   const page = await browser.newPage({
     userAgent:
       'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',

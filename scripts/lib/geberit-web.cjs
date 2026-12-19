@@ -74,6 +74,8 @@ const UA =
  * Every locale site serves an identical copy; we try a handful for resilience.
  */
 const LOCATOR_URLS = [
+  'https://www.geberit.it/_assets/local-media/locators/2026-11-hotellocator-it.json',
+  'https://www.geberit.de/_assets/local-media/locators/2026-11-hotellocator-de.json',
   'https://www.geberit.de/_assets/local-media/locators/2026-q2-hotellocator-de.json',
   'https://www.geberit.nl/_assets/local-media/locators/2026-q2-hotellocator-nl.json',
   'https://www.geberit.it/_assets/local-media/locators/2026-q2-hotellocator-it.json',

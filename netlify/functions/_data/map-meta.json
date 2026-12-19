@@ -1,14 +1,18 @@
 {
   "ver": "20261219a",
-  "total": 10854,
+  "total": 12159,
   "countries": [
     {
       "name": "Germany",
       "n": 1473
     },
     {
+      "name": "Italy",
+      "n": 1351
+    },
+    {
       "name": "USA",
-      "n": 1243
+      "n": 1244
     },
     {
       "name": "Spain",
@@ -24,11 +28,11 @@
     },
     {
       "name": "UK",
-      "n": 488
+      "n": 489
     },
     {
       "name": "France",
-      "n": 465
+      "n": 467
     },
     {
       "name": "Portugal",
@@ -36,15 +40,15 @@
     },
     {
       "name": "China",
-      "n": 264
+      "n": 265
     },
     {
       "name": "Austria",
-      "n": 250
+      "n": 251
     },
     {
       "name": "Canada",
-      "n": 219
+      "n": 220
     },
     {
       "name": "Switzerland",
@@ -76,7 +80,7 @@
     },
     {
       "name": "Finland",
-      "n": 130
+      "n": 131
     },
     {
       "name": "Poland",
@@ -104,7 +108,7 @@
     },
     {
       "name": "Belgium",
-      "n": 99
+      "n": 100
     },
     {
       "name": "Peru",
@@ -125,10 +129,6 @@
     {
       "name": "New Zealand",
       "n": 63
-    },
-    {
-      "name": "Italy",
-      "n": 60
     },
     {
       "name": "Ukraine",
@@ -167,15 +167,15 @@
       "n": 40
     },
     {
+      "name": "Norway",
+      "n": 38
+    },
+    {
       "name": "Latvia",
       "n": 35
     },
     {
       "name": "Nigeria",
-      "n": 34
-    },
-    {
-      "name": "Norway",
       "n": 34
     },
     {
@@ -228,7 +228,7 @@
     },
     {
       "name": "Denmark",
-      "n": 25
+      "n": 26
     },
     {
       "name": "Ghana",
@@ -280,8 +280,8 @@
     },
     {
       "name": "Sweden",
-      "n": 11
+      "n": 10
     }
   ],
-  "sealedAt": "2026-12-19T16:35:47.209Z"
+  "sealedAt": "2026-12-19T16:52:06.233Z"
 }

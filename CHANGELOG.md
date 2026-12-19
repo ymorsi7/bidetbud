@@ -13,6 +13,10 @@ Format: newest first. Skips routine “added N pins” commits unless it was a b
 **Data**
 
 - Added **Centro Culturale Islamico (Moschea)** (Via Mocenigo, 2A, 00192 Roma RM, Italy) as `none` - in-person check, no bidet; hidden from default map, findable by name search and in no-bidet mode. Un-shading Italy also surfaces the 59 existing Italy TOTO/Geberit hotel pins (limited access, visible when "Include hotels" is enabled).
+- Scraped and imported **+1,296 net-new verified Italy pins** (1,351 total Italy entries across 205 cities, sealed in `netlify/functions/_data/map-seed.enc`):
+  - **Geberit AquaClean Hotel Locator** (`scripts/lib/geberit-web.cjs`): switched to the live Nov 2026 feed (`2026-11-hotellocator-it.json`), adding +13 net-new Italian AquaClean hotels (72 total, including `Locanda Da Enzo` in Trastevere, Rome).
+  - **Booking.com Italy Bidet filter** (`scripts/scrape-booking-bidets.cjs`): updated dates to 2027, fixed `parsePage()` for Booking's updated `location` JSON shape, added Chrome fallback, and scraped 70 Italian cities and major Rome/Milan/Florence/Venice/Naples neighborhoods (+1,273 net-new Italy bidet hotels, limited access).
+  - **Curated public, OSM, showroom, and manufacturer Italy rows** (`scripts/import-italy.cjs`, `data/italy-verified-bidets.json`, +10 rows): 3 OpenStreetMap `toilets:wash` public cafes/restaurants (`Caffè Corso` Macerata, `Piadineria Giangusto` Empoli, `Woody` Florence), 2 Milan manufacturer test bathrooms (`Geberit Experience Center Milano` public AquaClean test bathrooms, `GROHE Showroom Milano` Sensia showroom), 2 manufacturer-reference luxury hotels (`Il Sereno Lago di Como`, `ROMEO Massa Lubrense` TOTO RW/RX), and 3 `toilet-guru.com/italy/` photo-documented hotels (`Hotel Acquaverde` Genoa, `Albergo Anna` Perugia, `Fawlty Towers Hotel` Rome). Also added 10 Italian cities to `scripts/crawl-public-restaurants.cjs`.
 
 **Blog**
 
