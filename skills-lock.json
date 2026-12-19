@@ -1,0 +1,40 @@
+{
+  "skills": {
+    "compress": {
+      "computedHash": "cb4062b0731945eded00e3daed5dea98219022485945000c3fdb5b1fca1590a7",
+      "source": "../../../../../tmp/leancontext-recovered",
+      "sourceType": "local"
+    },
+    "leancontext": {
+      "computedHash": "f43c1609be1649353508c2f1de19f0534a8e517d548efb9d2c45c9896aa64b85",
+      "source": "../../../../../tmp/leancontext-recovered",
+      "sourceType": "local"
+    },
+    "leancontext-commit": {
+      "computedHash": "a29094774813e39f0f54d7af85748aff8e9401d11098ebabbddc82bd6be50e2f",
+      "source": "../../../../../tmp/leancontext-recovered",
+      "sourceType": "local"
+    },
+    "leancontext-compress": {
+      "computedHash": "eb63ae523dbb8b70467b7884ebf2062fe41bb32e897b582b77af42175f6bbc2e",
+      "source": "../../../../../tmp/leancontext-recovered",
+      "sourceType": "local"
+    },
+    "leancontext-help": {
+      "computedHash": "36b237c42a7f27629cfdf5299b8366a92973818190e2a54efcf65e4c1cdf4f67",
+      "source": "../../../../../tmp/leancontext-recovered",
+      "sourceType": "local"
+    },
+    "leancontext-review": {
+      "computedHash": "7efa5263d93cfaf1417a66c22f83828c5313589a269bd3da0d9e67271260df3c",
+      "source": "../../../../../tmp/leancontext-recovered",
+      "sourceType": "local"
+    },
+    "quality-gate": {
+      "computedHash": "050a1e3cec7b0395969e7f3b86122ea633a9a37b0f8ed8f7b570d364b791ffd9",
+      "source": "../../../../../tmp/leancontext-recovered",
+      "sourceType": "local"
+    }
+  },
+  "version": 2
+}
